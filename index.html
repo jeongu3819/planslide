@@ -367,14 +367,14 @@
     }
 
     .visual-media.wide {
-      width: min(1000px, 100%);
+      width: min(1080px, 100%);
       height: 420px;
       margin: 26px auto 0;
-      padding: 12px;
+      padding: 10px;
       border-radius: 30px;
       overflow: hidden;
       background:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06)),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.06)),
         #c7d6cb;
       border: 1px solid rgba(255, 255, 255, 0.22);
       box-shadow:
@@ -386,20 +386,17 @@
     .visual-media.wide img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      object-position: center;
       display: block;
       border-radius: 20px;
       background: #c7d6cb;
       box-shadow:
-        0 16px 44px rgba(0, 0, 0, 0.18),
+        0 16px 44px rgba(0, 0, 0, 0.16),
         inset 0 0 0 1px rgba(255, 255, 255, 0.12);
     }
 
     .visual-media:not(.wide) img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
       display: block;
       background: #c7d6cb;
     }
@@ -667,7 +664,9 @@
         layout: "wide",
         media: {
           src: "images/dashboard.png",
-          alt: "PLAN-AI Dashboard 화면"
+          alt: "PLAN-AI Dashboard 화면",
+          fit: "cover",
+          position: "top left"
         }
       },
       {
@@ -677,7 +676,9 @@
         layout: "wide",
         media: {
           src: "images/roadmap-overview.png",
-          alt: "PLAN-AI 전체 Roadmap 화면"
+          alt: "PLAN-AI 전체 Roadmap 화면",
+          fit: "cover",
+          position: "top left"
         }
       },
       {
@@ -687,7 +688,9 @@
         layout: "wide",
         media: {
           src: "images/group-management.png",
-          alt: "PLAN-AI 구성원 그룹화 화면"
+          alt: "PLAN-AI 구성원 그룹화 화면",
+          fit: "cover",
+          position: "top left"
         }
       },
       {
@@ -697,7 +700,9 @@
         layout: "wide",
         media: {
           src: "images/board.png",
-          alt: "PLAN-AI Board 화면"
+          alt: "PLAN-AI Board 화면",
+          fit: "cover",
+          position: "top left"
         }
       },
       {
@@ -707,7 +712,9 @@
         layout: "wide",
         media: {
           src: "images/weekly-progress.png",
-          alt: "PLAN-AI 주차별 진행 상황 화면"
+          alt: "PLAN-AI 주차별 진행 상황 화면",
+          fit: "cover",
+          position: "top left"
         }
       },
       {
@@ -717,7 +724,9 @@
         layout: "wide",
         media: {
           src: "images/list.png",
-          alt: "PLAN-AI List 화면"
+          alt: "PLAN-AI List 화면",
+          fit: "cover",
+          position: "top left"
         }
       },
       {
@@ -727,7 +736,9 @@
         layout: "wide",
         media: {
           src: "images/calendar.png",
-          alt: "PLAN-AI Calendar 화면"
+          alt: "PLAN-AI Calendar 화면",
+          fit: "cover",
+          position: "top center"
         }
       },
       {
@@ -737,7 +748,9 @@
         layout: "wide",
         media: {
           src: "images/roadmap-timeline.png",
-          alt: "PLAN-AI Roadmap 화면"
+          alt: "PLAN-AI Roadmap 화면",
+          fit: "cover",
+          position: "top left"
         }
       },
       {
@@ -747,7 +760,9 @@
         layout: "wide",
         media: {
           src: "images/graph.png",
-          alt: "PLAN-AI Graph 화면"
+          alt: "PLAN-AI Graph 화면",
+          fit: "cover",
+          position: "center"
         }
       },
       {
@@ -757,7 +772,9 @@
         layout: "wide",
         media: {
           src: "images/theme-preset.png",
-          alt: "PLAN-AI 테마 프리셋 화면"
+          alt: "PLAN-AI 테마 프리셋 화면",
+          fit: "cover",
+          position: "top center"
         }
       },
       {
@@ -767,7 +784,9 @@
         layout: "wide",
         media: {
           src: "images/project-settings-1.png",
-          alt: "PLAN-AI 프로젝트 관리 설정 화면 1"
+          alt: "PLAN-AI 프로젝트 관리 설정 화면 1",
+          fit: "cover",
+          position: "top center"
         }
       },
       {
@@ -777,7 +796,9 @@
         layout: "wide",
         media: {
           src: "images/project-settings-2.png",
-          alt: "PLAN-AI 프로젝트 관리 설정 화면 2"
+          alt: "PLAN-AI 프로젝트 관리 설정 화면 2",
+          fit: "cover",
+          position: "top center"
         }
       },
       {
@@ -1053,12 +1074,16 @@
     function renderImageTextSlide(slideData, index) {
       const isWide = slideData.layout === "wide";
 
+      const fit = (slideData.media && slideData.media.fit) || (isWide ? "cover" : "contain");
+      const position = (slideData.media && slideData.media.position) || "center";
+
       const mediaHtml = slideData.media
         ? `
           <div class="visual-media ${isWide ? "wide" : ""}">
             <img
               src="${escapeHtml(slideData.media.src)}"
               alt="${escapeHtml(slideData.media.alt || "PLAN-AI 화면 예시")}"
+              style="object-fit: ${escapeHtml(fit)}; object-position: ${escapeHtml(position)};"
             />
           </div>
         `

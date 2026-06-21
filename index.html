@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PLAN-AI 업무관리 플랫폼 소개</title>
+  <title>PLAN-A 업무관리 플랫폼 소개</title>
 
   <style>
     :root {
@@ -153,6 +153,21 @@
       max-width: 920px;
       letter-spacing: -0.025em;
       font-weight: 430;
+    }
+
+    /* Keep multi-word brand names and labels from breaking across lines */
+    .nowrap,
+    .brand-name {
+      white-space: nowrap;
+    }
+
+    /* Readable wrapping for multi-line copy (\n is rendered via <br>) */
+    .lead,
+    .quote,
+    .concept-quote,
+    .image-slide-lead {
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
 
     .slide.image-slide {
@@ -980,17 +995,17 @@
   </div>
 
   <script>
-    const SITE_URL = "https://여기에-PLAN-AI-사이트-링크-입력";
+    const SITE_URL = "https://여기에-PLAN-A-사이트-링크-입력";
 
     const slides = [
       {
         type: "hero",
         eyebrow: "🚀 Vibe Coding × 현업 AI 플랫폼",
         title: "바이브코딩으로 시작한\n현업형 AI 업무관리 플랫폼",
-        lead: "흩어진 일정, 과제, 프로젝트, 설비운영 이력을 한 곳에서 관리하고 AI 요약으로 인수인계와 회의 준비까지 돕는 PLAN-AI를 소개합니다.",
+        lead: "프로젝트, 이슈, 설비운영 이력을 한 곳에서 관리하고 AI 요약으로 인수인계와 회의 준비까지 돕는\nPLAN-A를 소개합니다.",
         image: {
           src: "images/hero.png",
-          alt: "PLAN-AI 소개 화면"
+          alt: "PLAN-A 소개 화면"
         },
         link: SITE_URL
       },
@@ -1008,11 +1023,11 @@
       },
       {
         eyebrow: "02 · Concept",
-        title: "PLAN-AI는 업무를 AI가 이해할 수 있는 구조로 축적합니다",
+        title: "PLAN-A는 업무를 AI가 이해할 수 있는 구조로 축적합니다",
         quote: "단기 Task부터 장기 Project까지 한 곳에서 관리하고, Roadmap·주차별 현황·Graph·AI Report로 업무의 일정, 관계, 맥락을 한눈에 파악합니다.",
         graph: {
           nodes: [
-            { id: "PLAN-AI", type: "core", label: "PLAN-AI", sub: "AI가 이해하는 업무 구조", x: 10, y: 50 },
+            { id: "PLAN-A", type: "core", label: "PLAN-A", sub: "AI가 이해하는 업무 구조", x: 10, y: 50 },
             { id: "Project", type: "work", label: "장기 Project", x: 25, y: 50 },
             { id: "Task", type: "work", label: "단기 Task", x: 38, y: 50 },
             { id: "Roadmap", type: "view", label: "Roadmap", x: 55, y: 17 },
@@ -1025,7 +1040,7 @@
           ],
           links: [
             // Main flow
-            ["PLAN-AI", "Project", "flow"],
+            ["PLAN-A", "Project", "flow"],
             ["Project", "Task", "flow"],
 
             // 같은 업무 데이터를 여러 관점으로 표현하는 영역
@@ -1075,7 +1090,7 @@
         layout: "wide",
         media: {
           src: "images/dashboard.png",
-          alt: "PLAN-AI Dashboard 화면",
+          alt: "PLAN-A Dashboard 화면",
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
@@ -1089,7 +1104,7 @@
         layout: "wide",
         media: {
           src: "images/roadmap-overview.png",
-          alt: "PLAN-AI 전체 Roadmap 화면",
+          alt: "PLAN-A 전체 Roadmap 화면",
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
@@ -1103,7 +1118,7 @@
         layout: "wide",
         media: {
           src: "images/group-management.png",
-          alt: "PLAN-AI 구성원 그룹화 화면",
+          alt: "PLAN-A 구성원 그룹화 화면",
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
@@ -1117,7 +1132,7 @@
         layout: "wide",
         media: {
           src: "images/board.png",
-          alt: "PLAN-AI Board 화면",
+          alt: "PLAN-A Board 화면",
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
@@ -1131,7 +1146,7 @@
         layout: "wide",
         media: {
           src: "images/weekly-progress.png",
-          alt: "PLAN-AI 주차별 진행 상황 화면",
+          alt: "PLAN-A 주차별 진행 상황 화면",
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
@@ -1145,7 +1160,7 @@
         layout: "wide",
         media: {
           src: "images/list.png",
-          alt: "PLAN-AI List 화면",
+          alt: "PLAN-A List 화면",
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
@@ -1159,7 +1174,7 @@
         layout: "wide",
         media: {
           src: "images/calendar.png",
-          alt: "PLAN-AI Calendar 화면",
+          alt: "PLAN-A Calendar 화면",
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
@@ -1173,7 +1188,7 @@
         layout: "wide",
         media: {
           src: "images/roadmap-timeline.png",
-          alt: "PLAN-AI Roadmap 화면",
+          alt: "PLAN-A Roadmap 화면",
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
@@ -1187,7 +1202,7 @@
         layout: "wide",
         media: {
           src: "images/graph.png",
-          alt: "PLAN-AI Graph 화면",
+          alt: "PLAN-A Graph 화면",
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
@@ -1201,7 +1216,7 @@
         layout: "wide",
         media: {
           src: "images/theme-preset.png",
-          alt: "PLAN-AI 테마 프리셋 화면",
+          alt: "PLAN-A 테마 프리셋 화면",
           fit: "contain",
           position: "center",
           aspect: "16 / 9",
@@ -1215,7 +1230,7 @@
         layout: "wide",
         media: {
           src: "images/project-settings-1.png",
-          alt: "PLAN-AI 프로젝트 관리 설정 화면 1",
+          alt: "PLAN-A 프로젝트 관리 설정 화면 1",
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
@@ -1229,7 +1244,7 @@
         layout: "wide",
         media: {
           src: "images/project-settings-2.png",
-          alt: "PLAN-AI 프로젝트 관리 설정 화면 2",
+          alt: "PLAN-A 프로젝트 관리 설정 화면 2",
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
@@ -1251,7 +1266,7 @@
       {
         eyebrow: "17 · VOC",
         title: "사용하면서 개선사항을 남기면 계속 좋아집니다",
-        quote: "PLAN-AI는 완성형이라기보다 현업 사용자 VOC를 기반으로 계속 개선해가는 플랫폼입니다. 불편한 점이나 추가 요청은 ‘개선 요청’에 남겨주세요.",
+        quote: "PLAN-A는 사용자 VOC를 기반으로 계속 개선할 예정입니다!\n불편한 점이나 추가 요청은 ‘개선 요청’에 남겨주세요.",
         pills: [
           "불편사항",
           "오류 제보",
@@ -1285,9 +1300,9 @@
       },
       {
         eyebrow: "19 · Message",
-        title: "PLAN-AI의 목표는 업무를 더 많이 입력하게 만드는 것이 아닙니다",
+        title: "PLAN-A의 목표는 업무를 더 많이 입력하게 만드는 것이 아닙니다",
         compact: true,
-        quote: "중요한 것은 업무의 맥락이 사라지지 않게 남기는 것입니다. 기록이 쌓이면 인수인계가 쉬워지고, AI는 그 기록을 바탕으로 현재 상태와 다음 행동을 요약할 수 있습니다."
+        quote: "중요한 것은 업무의 맥락이 사라지지 않게 남기는 것입니다.\n기록이 쌓이면 인수인계가 쉬워지고, AI는 그 기록을 바탕으로 현재 상태와 다음 행동을 요약할 수 있습니다."
       },
       {
         type: "ending",
@@ -1315,10 +1330,18 @@
       });
     }
 
+    // Escape first (XSS-safe), then add our own markup:
+    // keep the brand name on one line and turn \n into real line breaks.
+    function formatText(text) {
+      return escapeHtml(text)
+        .replace(/PLAN-A/g, '<span class="nowrap">$&</span>')
+        .replace(/\n/g, "<br>");
+    }
+
     function renderFooter(index) {
       return `
         <div class="footer">
-          <span>PLAN-AI 업무관리 플랫폼 소개</span>
+          <span>PLAN-A 업무관리 플랫폼 소개</span>
           <span>${index + 1} / ${slides.length}</span>
         </div>
       `;
@@ -1331,8 +1354,8 @@
         <div class="hero-grid">
           <div>
             <div class="eyebrow">${escapeHtml(slideData.eyebrow)}</div>
-            <h1>${escapeHtml(slideData.title).replace(/\n/g, "<br>")}</h1>
-            <p class="lead">${escapeHtml(slideData.lead)}</p>
+            <h1>${formatText(slideData.title)}</h1>
+            <p class="lead">${formatText(slideData.lead)}</p>
             <a
               class="hero-link"
               href="${escapeHtml(slideData.link)}"
@@ -1346,7 +1369,7 @@
           <div class="hero-shot">
             <img
               src="${escapeHtml(image.src || "images/hero.png")}"
-              alt="${escapeHtml(image.alt || "PLAN-AI 소개 화면")}"
+              alt="${escapeHtml(image.alt || "PLAN-A 소개 화면")}"
             />
           </div>
         </div>
@@ -1358,8 +1381,8 @@
     function renderEndingSlide(slideData, index) {
       return `
         <div class="eyebrow">${escapeHtml(slideData.eyebrow)}</div>
-        <h1>${escapeHtml(slideData.title).replace(/\n/g, "<br>")}</h1>
-        <p class="lead">${escapeHtml(slideData.lead)}</p>
+        <h1>${formatText(slideData.title)}</h1>
+        <p class="lead">${formatText(slideData.lead)}</p>
 
         <a
           class="hero-link"
@@ -1409,7 +1432,7 @@
 
       return `
         <div class="eyebrow">${escapeHtml(slideData.eyebrow)}</div>
-        <h2>${escapeHtml(slideData.title)}</h2>
+        <h2>${formatText(slideData.title)}</h2>
 
         <div class="concept-graph">
           <svg class="cg-lines" aria-hidden="true">
@@ -1418,7 +1441,7 @@
           ${nodesHtml}
         </div>
 
-        <p class="concept-quote">${escapeHtml(slideData.quote)}</p>
+        <p class="concept-quote">${formatText(slideData.quote)}</p>
 
         ${renderFooter(index)}
       `;
@@ -1455,7 +1478,7 @@
 
       return `
         <div class="eyebrow">${escapeHtml(slideData.eyebrow)}</div>
-        <h2>${escapeHtml(slideData.title)}</h2>
+        <h2>${formatText(slideData.title)}</h2>
 
         <div class="flow">
           ${flowHtml}
@@ -1468,7 +1491,7 @@
     function renderFeatureSlide(slideData, index) {
       return `
         <div class="eyebrow">${escapeHtml(slideData.eyebrow)}</div>
-        <h2>${escapeHtml(slideData.title)}</h2>
+        <h2>${formatText(slideData.title)}</h2>
 
         <div class="feature-list">
           ${slideData.features.map(function (feature) {
@@ -1490,7 +1513,7 @@
 
       return `
         <div class="eyebrow">${escapeHtml(slideData.eyebrow)}</div>
-        <h2>${escapeHtml(slideData.title)}</h2>
+        <h2>${formatText(slideData.title)}</h2>
 
         <div class="${cardClass}">
           ${slideData.cards.map(function (card) {
@@ -1510,7 +1533,7 @@
     function renderTableSlide(slideData, index) {
       return `
         <div class="eyebrow">${escapeHtml(slideData.eyebrow)}</div>
-        <h2>${escapeHtml(slideData.title)}</h2>
+        <h2>${formatText(slideData.title)}</h2>
 
         <table class="mini-table">
           <thead>
@@ -1549,8 +1572,8 @@
 
       return `
         <div class="eyebrow">${escapeHtml(slideData.eyebrow)}</div>
-        <h2>${escapeHtml(slideData.title)}</h2>
-        <p class="quote">${escapeHtml(slideData.quote)}</p>
+        <h2>${formatText(slideData.title)}</h2>
+        <p class="quote">${formatText(slideData.quote)}</p>
         ${pillsHtml}
         ${renderFooter(index)}
       `;
@@ -1572,7 +1595,7 @@
           <div class="visual-media ${isWide ? "wide" : ""}" style="${escapeHtml(mediaStyle)}">
             <img
               src="${escapeHtml(slideData.media.src)}"
-              alt="${escapeHtml(slideData.media.alt || "PLAN-AI 화면 예시")}"
+              alt="${escapeHtml(slideData.media.alt || "PLAN-A 화면 예시")}"
             />
           </div>
         `
@@ -1585,8 +1608,8 @@
       if (isWide) {
         return `
           <div class="eyebrow">${escapeHtml(slideData.eyebrow)}</div>
-          <h2>${escapeHtml(slideData.title)}</h2>
-          <p class="image-slide-lead">${escapeHtml(slideData.body)}</p>
+          <h2>${formatText(slideData.title)}</h2>
+          <p class="image-slide-lead">${formatText(slideData.body)}</p>
 
           ${mediaHtml}
 
@@ -1596,11 +1619,11 @@
 
       return `
         <div class="eyebrow">${escapeHtml(slideData.eyebrow)}</div>
-        <h2>${escapeHtml(slideData.title)}</h2>
+        <h2>${formatText(slideData.title)}</h2>
 
         <div class="two-col">
           <div>
-            <p class="lead">${escapeHtml(slideData.body)}</p>
+            <p class="lead">${formatText(slideData.body)}</p>
           </div>
 
           ${mediaHtml}

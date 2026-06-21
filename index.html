@@ -405,37 +405,131 @@
       background: #c7d6cb;
     }
 
-    .workflow {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 14px;
-      margin-top: 34px;
+    .visual-media img,
+    .hero-shot img {
+      cursor: zoom-in;
     }
 
-    .step {
-      padding: 22px 18px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      min-height: 145px;
+    .hero-shot {
+      height: 100%;
+      max-height: 520px;
+      border-radius: 24px;
+      background: rgba(4, 10, 24, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 22px 80px rgba(0, 0, 0, 0.26);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
     }
 
-    .step .num {
-      width: 34px;
-      height: 34px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      margin-bottom: 16px;
+    .hero-shot img {
+      width: 100%;
+      height: 100%;
+      max-height: 496px;
+      object-fit: contain;
+      display: block;
+      border-radius: 14px;
+      transition: transform 0.25s ease;
     }
 
-    .step p {
-      color: var(--muted);
-      font-size: 17px;
-      line-height: 1.48;
+    .hero-shot:hover img {
+      transform: scale(1.015);
+    }
+
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 48px;
+    }
+
+    .flow-step {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
+    .flow-node {
+      border-radius: 18px;
+      padding: 20px 14px;
+      text-align: center;
+      background: linear-gradient(160deg, rgba(88, 166, 255, 0.18), rgba(124, 58, 237, 0.1));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        0 14px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    .flow-label {
+      font-size: 19px;
+      font-weight: 760;
       letter-spacing: -0.025em;
+      margin-bottom: 6px;
+      color: #f3f8ff;
+    }
+
+    .flow-desc {
+      font-size: 13.5px;
+      line-height: 1.42;
+      letter-spacing: -0.02em;
+      color: var(--muted);
+    }
+
+    .flow-arrow {
+      flex: 0 0 auto;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent);
+      padding: 0 2px;
+      text-shadow: 0 0 14px rgba(88, 166, 255, 0.45);
+    }
+
+    .flow-parallel {
+      flex: 1.35 1 0;
+      position: relative;
+      padding: 26px 10px 10px;
+      border-radius: 22px;
+      background: rgba(88, 166, 255, 0.06);
+      border: 1px dashed rgba(88, 166, 255, 0.42);
+    }
+
+    .flow-parallel-tag {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 720;
+      letter-spacing: -0.01em;
+      color: #d9ecff;
+      background: rgba(13, 24, 42, 0.95);
+      border: 1px solid rgba(88, 166, 255, 0.42);
+    }
+
+    .flow-parallel-nodes {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .flow-parallel .flow-node {
+      padding: 12px 12px;
+      background: linear-gradient(160deg, rgba(74, 222, 128, 0.14), rgba(88, 166, 255, 0.08));
+    }
+
+    .flow-parallel .flow-label {
+      font-size: 16.5px;
+      margin-bottom: 3px;
+    }
+
+    .flow-parallel .flow-desc {
+      font-size: 12.5px;
     }
 
     .quote {
@@ -445,6 +539,27 @@
       font-weight: 700;
       max-width: 1100px;
       margin-top: 46px;
+    }
+
+    .slide.compact h2 {
+      font-size: clamp(26px, 2.8vw, 36px);
+      line-height: 1.2;
+    }
+
+    .slide.compact .quote {
+      font-size: clamp(21px, 2.3vw, 32px);
+      line-height: 1.42;
+      letter-spacing: -0.035em;
+      font-weight: 640;
+      margin-top: 34px;
+    }
+
+    .slide.ending h1 {
+      font-size: clamp(30px, 3.4vw, 46px);
+    }
+
+    .slide.ending .lead {
+      font-size: clamp(16px, 1.4vw, 20px);
     }
 
     .footer {
@@ -539,6 +654,42 @@
       letter-spacing: -0.025em;
     }
 
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 48px;
+      background: rgba(4, 8, 18, 0.88);
+      backdrop-filter: blur(8px);
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 16px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      z-index: 2001;
+      font-size: 18px;
+      line-height: 1;
+      padding: 10px 14px;
+    }
+
     @media (max-width: 900px) {
       body {
         overflow: auto;
@@ -566,9 +717,23 @@
         grid-template-columns: 1fr;
       }
 
-      .three-col,
-      .workflow {
+      .three-col {
         grid-template-columns: 1fr;
+      }
+
+      .flow {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+      }
+
+      .flow-arrow {
+        transform: rotate(90deg);
+        align-self: center;
+      }
+
+      .hero-shot {
+        max-height: 300px;
       }
 
       .visual-media,
@@ -612,6 +777,11 @@
     <button id="nextBtn">다음 →</button>
   </div>
 
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="닫기">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
   <script>
     const SITE_URL = "https://여기에-PLAN-AI-사이트-링크-입력";
 
@@ -621,6 +791,10 @@
         eyebrow: "🚀 Vibe Coding × 현업 AI 플랫폼",
         title: "바이브코딩으로 시작한\n현업형 AI 업무관리 플랫폼",
         lead: "흩어진 일정, 과제, 프로젝트, 설비운영 이력을 한 곳에서 관리하고 AI 요약으로 인수인계와 회의 준비까지 돕는 PLAN-AI를 소개합니다.",
+        image: {
+          src: "images/hero.png",
+          alt: "PLAN-AI 소개 화면"
+        },
         link: SITE_URL
       },
       {
@@ -654,12 +828,19 @@
       {
         eyebrow: "03 · Workflow",
         title: "실제 사용 흐름",
-        workflow: [
-          ["공간", "업무 단위별 공간 생성"],
-          ["프로젝트", "장기 과제와 목표 관리"],
-          ["Task", "담당자·상태·마감일 기록"],
-          ["Calendar", "일정과 마감일 확인"],
-          ["AI Report", "회의·인수인계 요약"]
+        flow: [
+          { label: "공간", desc: "업무 단위별 공간 생성" },
+          { label: "프로젝트", desc: "장기 과제와 목표 관리" },
+          { label: "Task", desc: "담당자·상태·마감일 기록" },
+          {
+            parallelLabel: "같은 단계에서 병행",
+            parallel: [
+              { label: "Calendar", desc: "일정과 마감일 확인" },
+              { label: "Roadmap", desc: "프로젝트 흐름 파악" },
+              { label: "Graph", desc: "업무 관계 시각화" }
+            ]
+          },
+          { label: "AI Report", desc: "회의·인수인계 요약" }
         ]
       },
       {
@@ -880,6 +1061,7 @@
       {
         eyebrow: "19 · Message",
         title: "PLAN-AI의 목표는 업무를 더 많이 입력하게 만드는 것이 아닙니다",
+        compact: true,
         quote: "중요한 것은 업무의 맥락이 사라지지 않게 남기는 것입니다. 기록이 쌓이면 인수인계가 쉬워지고, AI는 그 기록을 바탕으로 현재 상태와 다음 행동을 요약할 수 있습니다."
       },
       {
@@ -918,6 +1100,8 @@
     }
 
     function renderHeroSlide(slideData, index) {
+      const image = slideData.image || {};
+
       return `
         <div class="hero-grid">
           <div>
@@ -934,28 +1118,11 @@
             </a>
           </div>
 
-          <div class="mockup">
-            <div class="bar">
-              <span class="dot"></span>
-              <span class="dot"></span>
-              <span class="dot"></span>
-            </div>
-
-            <div class="mock-content">
-              <div class="skeleton-row">
-                <div class="skeleton-card"></div>
-                <div class="skeleton-card"></div>
-                <div class="skeleton-card"></div>
-              </div>
-
-              <div class="skeleton-wide"></div>
-
-              <div class="pill-row">
-                <span class="pill">Dashboard</span>
-                <span class="pill">AI Report</span>
-                <span class="pill">Roadmap</span>
-              </div>
-            </div>
+          <div class="hero-shot">
+            <img
+              src="${escapeHtml(image.src || "images/hero.png")}"
+              alt="${escapeHtml(image.alt || "PLAN-AI 소개 화면")}"
+            />
           </div>
         </div>
 
@@ -988,21 +1155,41 @@
       `;
     }
 
-    function renderWorkflowSlide(slideData, index) {
+    function renderFlowNode(node) {
+      return `
+        <div class="flow-node">
+          <div class="flow-label">${escapeHtml(node.label)}</div>
+          <div class="flow-desc">${escapeHtml(node.desc)}</div>
+        </div>
+      `;
+    }
+
+    function renderFlowSlide(slideData, index) {
+      const segments = slideData.flow.map(function (step) {
+        if (step.parallel) {
+          return `
+            <div class="flow-step flow-parallel">
+              <span class="flow-parallel-tag">${escapeHtml(step.parallelLabel || "병렬 옵션")}</span>
+              <div class="flow-parallel-nodes">
+                ${step.parallel.map(renderFlowNode).join("")}
+              </div>
+            </div>
+          `;
+        }
+
+        return `<div class="flow-step">${renderFlowNode(step)}</div>`;
+      });
+
+      const flowHtml = segments.join(
+        `<div class="flow-arrow" aria-hidden="true">→</div>`
+      );
+
       return `
         <div class="eyebrow">${escapeHtml(slideData.eyebrow)}</div>
         <h2>${escapeHtml(slideData.title)}</h2>
 
-        <div class="workflow">
-          ${slideData.workflow.map(function (item, i) {
-            return `
-              <div class="step">
-                <div class="num">${i + 1}</div>
-                <h3>${escapeHtml(item[0])}</h3>
-                <p>${escapeHtml(item[1])}</p>
-              </div>
-            `;
-          }).join("")}
+        <div class="flow">
+          ${flowHtml}
         </div>
 
         ${renderFooter(index)}
@@ -1158,18 +1345,23 @@
       const slide = document.createElement("section");
       slide.className = slideData.layout === "wide" ? "slide image-slide" : "slide";
 
+      if (slideData.compact) {
+        slide.className += " compact";
+      }
+
       if (slideData.type === "hero") {
         slide.innerHTML = renderHeroSlide(slideData, index);
         return slide;
       }
 
       if (slideData.type === "ending") {
+        slide.className += " ending";
         slide.innerHTML = renderEndingSlide(slideData, index);
         return slide;
       }
 
-      if (slideData.workflow) {
-        slide.innerHTML = renderWorkflowSlide(slideData, index);
+      if (slideData.flow) {
+        slide.innerHTML = renderFlowSlide(slideData, index);
         return slide;
       }
 
@@ -1228,7 +1420,49 @@
       show(current + 1);
     });
 
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    function openLightbox(src, alt) {
+      lightboxImg.src = src;
+      lightboxImg.alt = alt || "";
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      lightboxImg.src = "";
+    }
+
+    function isLightboxOpen() {
+      return lightbox.classList.contains("open");
+    }
+
+    deck.addEventListener("click", function (event) {
+      const img = event.target.closest(".visual-media img, .hero-shot img");
+      if (!img) return;
+      openLightbox(img.src, img.alt);
+    });
+
+    lightbox.addEventListener("click", function (event) {
+      if (event.target === lightbox || event.target === lightboxImg) {
+        closeLightbox();
+      }
+    });
+
+    lightboxClose.addEventListener("click", closeLightbox);
+
     document.addEventListener("keydown", function (event) {
+      if (isLightboxOpen()) {
+        if (event.key === "Escape") {
+          closeLightbox();
+        }
+        return;
+      }
+
       if (["ArrowRight", "PageDown", " "].includes(event.key)) {
         show(current + 1);
       }

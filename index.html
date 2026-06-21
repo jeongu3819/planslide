@@ -532,6 +532,136 @@
       font-size: 12.5px;
     }
 
+    .concept-graph {
+      position: relative;
+      width: 100%;
+      height: clamp(280px, 40vh, 372px);
+      margin-top: 22px;
+    }
+
+    .cg-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .cg-link {
+      stroke: rgba(137, 180, 250, 0.26);
+      stroke-width: 1.4;
+      fill: none;
+    }
+
+    .cg-link--flow {
+      stroke: rgba(120, 190, 255, 0.62);
+      stroke-width: 1.8;
+      stroke-dasharray: 5 6;
+      animation: cgFlow 1.1s linear infinite;
+    }
+
+    @keyframes cgFlow {
+      to {
+        stroke-dashoffset: -22;
+      }
+    }
+
+    .cg-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        0 10px 26px rgba(0, 0, 0, 0.22);
+      white-space: nowrap;
+      cursor: default;
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      z-index: 1;
+    }
+
+    .cg-node:hover {
+      transform: translate(-50%, -50%) scale(1.08);
+      border-color: rgba(255, 255, 255, 0.42);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 16px 38px rgba(0, 0, 0, 0.32),
+        0 0 24px rgba(88, 166, 255, 0.42);
+      z-index: 4;
+    }
+
+    .cg-label {
+      font-size: 15.5px;
+      font-weight: 720;
+      letter-spacing: -0.02em;
+      color: #eef6ff;
+    }
+
+    .cg-sub {
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+    }
+
+    .cg-core {
+      padding: 14px 22px;
+      background: linear-gradient(160deg, rgba(88, 166, 255, 0.34), rgba(124, 58, 237, 0.3));
+      border-color: rgba(137, 180, 250, 0.55);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 18px 44px rgba(88, 166, 255, 0.32),
+        0 0 0 1px rgba(137, 180, 250, 0.3);
+      z-index: 3;
+    }
+
+    .cg-core .cg-label {
+      font-size: 20px;
+      font-weight: 820;
+    }
+
+    .cg-work {
+      border-color: rgba(88, 166, 255, 0.4);
+      background: linear-gradient(160deg, rgba(88, 166, 255, 0.2), rgba(88, 166, 255, 0.06));
+    }
+
+    .cg-view {
+      border-color: rgba(124, 58, 237, 0.42);
+      background: linear-gradient(160deg, rgba(124, 58, 237, 0.24), rgba(124, 58, 237, 0.07));
+    }
+
+    .cg-ai {
+      border-color: rgba(74, 222, 128, 0.44);
+      background: linear-gradient(160deg, rgba(74, 222, 128, 0.22), rgba(88, 166, 255, 0.08));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 12px 30px rgba(0, 0, 0, 0.24),
+        0 0 18px rgba(74, 222, 128, 0.2);
+    }
+
+    .cg-meaning {
+      border-style: dashed;
+      border-color: rgba(255, 255, 255, 0.36);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .concept-quote {
+      font-size: clamp(15px, 1.4vw, 19px);
+      line-height: 1.55;
+      letter-spacing: -0.024em;
+      color: var(--muted);
+      max-width: 1080px;
+      margin-top: 16px;
+    }
+
     .quote {
       font-size: clamp(32px, 3.7vw, 52px);
       line-height: 1.26;
@@ -736,6 +866,50 @@
         max-height: 300px;
       }
 
+      .concept-graph {
+        height: auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .cg-lines {
+        display: none;
+      }
+
+      .cg-node {
+        position: static;
+        transform: none;
+        z-index: auto;
+      }
+
+      .cg-node:hover {
+        transform: scale(1.05);
+      }
+
+      .cg-core {
+        order: 0;
+        flex-basis: 100%;
+      }
+
+      .cg-work {
+        order: 1;
+      }
+
+      .cg-view {
+        order: 2;
+      }
+
+      .cg-ai {
+        order: 3;
+      }
+
+      .cg-meaning {
+        order: 4;
+      }
+
       .visual-media,
       .visual-placeholder {
         height: 260px;
@@ -813,17 +987,35 @@
         eyebrow: "02 · Concept",
         title: "PLAN-AI는 업무를 AI가 이해할 수 있는 구조로 축적합니다",
         quote: "단기 Task부터 장기 Project까지 한 곳에서 관리하고, Roadmap·주차별 현황·Graph·AI Report로 업무의 일정, 관계, 맥락을 한눈에 파악합니다.",
-        pills: [
-          "Space",
-          "Project",
-          "Task",
-          "Calendar",
-          "Roadmap",
-          "Graph",
-          "Group",
-          "Settings",
-          "AI Report"
-        ]
+        graph: {
+          nodes: [
+            { id: "PLAN-AI", type: "core", label: "PLAN-AI", sub: "AI가 이해하는 업무 구조", x: 9, y: 36 },
+            { id: "Project", type: "work", label: "장기 Project", x: 26, y: 18 },
+            { id: "Task", type: "work", label: "단기 Task", x: 26, y: 54 },
+            { id: "Roadmap", type: "view", label: "Roadmap", x: 44, y: 13 },
+            { id: "Weekly", type: "view", label: "주차별 현황", x: 44, y: 43 },
+            { id: "Graph", type: "ai", label: "Graph", x: 61, y: 29 },
+            { id: "AI Report", type: "ai", label: "AI Report", x: 82, y: 22 },
+            { id: "Schedule", type: "meaning", label: "업무의 일정", x: 50, y: 87 },
+            { id: "Relation", type: "meaning", label: "업무의 관계", x: 64, y: 87 },
+            { id: "Context", type: "meaning", label: "업무의 맥락", x: 80, y: 87 }
+          ],
+          links: [
+            ["PLAN-AI", "Project"],
+            ["PLAN-AI", "Task"],
+            ["Project", "Task"],
+            ["Project", "Roadmap"],
+            ["Task", "Weekly"],
+            ["Project", "Graph"],
+            ["Task", "Graph"],
+            ["Roadmap", "Graph"],
+            ["Weekly", "Graph"],
+            ["Graph", "AI Report", "flow"],
+            ["Graph", "Schedule", "flow"],
+            ["Graph", "Relation", "flow"],
+            ["AI Report", "Context", "flow"]
+          ]
+        }
       },
       {
         eyebrow: "03 · Workflow",
@@ -1155,6 +1347,50 @@
       `;
     }
 
+    function renderConceptSlide(slideData, index) {
+      const graph = slideData.graph;
+      const nodeById = {};
+      graph.nodes.forEach(function (node) {
+        nodeById[node.id] = node;
+      });
+
+      const linksHtml = graph.links.map(function (link) {
+        const a = nodeById[link[0]];
+        const b = nodeById[link[1]];
+        if (!a || !b) return "";
+        const flowClass = link[2] === "flow" ? " cg-link--flow" : "";
+        return `<line class="cg-link${flowClass}" x1="${a.x}%" y1="${a.y}%" x2="${b.x}%" y2="${b.y}%" />`;
+      }).join("");
+
+      const nodesHtml = graph.nodes.map(function (node) {
+        const sub = node.sub
+          ? `<span class="cg-sub">${escapeHtml(node.sub)}</span>`
+          : "";
+        return `
+          <div class="cg-node cg-${node.type}" style="left: ${node.x}%; top: ${node.y}%;">
+            <span class="cg-label">${escapeHtml(node.label)}</span>
+            ${sub}
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="eyebrow">${escapeHtml(slideData.eyebrow)}</div>
+        <h2>${escapeHtml(slideData.title)}</h2>
+
+        <div class="concept-graph">
+          <svg class="cg-lines" aria-hidden="true">
+            ${linksHtml}
+          </svg>
+          ${nodesHtml}
+        </div>
+
+        <p class="concept-quote">${escapeHtml(slideData.quote)}</p>
+
+        ${renderFooter(index)}
+      `;
+    }
+
     function renderFlowNode(node) {
       return `
         <div class="flow-node">
@@ -1362,6 +1598,11 @@
 
       if (slideData.flow) {
         slide.innerHTML = renderFlowSlide(slideData, index);
+        return slide;
+      }
+
+      if (slideData.graph) {
+        slide.innerHTML = renderConceptSlide(slideData, index);
         return slide;
       }
 

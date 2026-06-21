@@ -199,7 +199,7 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: 1fr 1.02fr;
       gap: 42px;
       align-items: center;
       height: 100%;
@@ -411,33 +411,33 @@
     }
 
     .hero-shot {
-      height: 100%;
-      max-height: 520px;
-      border-radius: 24px;
-      background: rgba(4, 10, 24, 0.58);
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: clamp(12px, 1.6vw, 18px);
+      border-radius: 26px;
+      background:
+        linear-gradient(150deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04)),
+        rgba(4, 10, 24, 0.55);
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.08),
-        0 22px 80px rgba(0, 0, 0, 0.26);
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        0 26px 70px rgba(0, 0, 0, 0.34);
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
+      display: block;
     }
 
     .hero-shot img {
-      width: 100%;
-      height: 100%;
-      max-height: 496px;
-      object-fit: contain;
       display: block;
-      border-radius: 14px;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: 16px;
       transition: transform 0.25s ease;
     }
 
     .hero-shot:hover img {
-      transform: scale(1.015);
+      transform: scale(1.012);
     }
 
     .flow {
@@ -863,7 +863,7 @@
       }
 
       .hero-shot {
-        max-height: 300px;
+        max-width: 560px;
       }
 
       .concept-graph {

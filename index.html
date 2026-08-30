@@ -896,66 +896,6 @@
       border-radius: 15px;
     }
 
-    .visual-media {
-      position: relative;
-    }
-
-    .media-mask {
-      position: absolute;
-      z-index: 2;
-      pointer-events: none;
-      background: rgba(39, 79, 52, 0.98);
-      box-shadow: inset 0 1px rgba(255, 255, 255, 0.025);
-    }
-
-    .media-mask--ai-settings {
-      top: 41.5%;
-      left: 0;
-      width: 13.8%;
-      height: 7.2%;
-    }
-
-    .media-mask--ai-settings-space {
-      top: 46.2%;
-      left: 0;
-      width: 13.8%;
-      height: 7.6%;
-    }
-
-    .visual-media .media-mask--ai-settings-theme {
-      top: 41.5%;
-      left: 30.8%;
-      width: 15.6%;
-      height: 7.2%;
-    }
-
-    .lightbox-stage .media-mask--ai-settings-theme,
-    .showcase-dialog-stage .media-mask--ai-settings-theme {
-      top: 41.5%;
-      left: 0;
-      width: 40.5%;
-      height: 7.2%;
-    }
-
-    .media-mask--image-test {
-      top: 22.1%;
-      left: 27.6%;
-      width: 11.8%;
-      height: 6.8%;
-      background: rgba(185, 205, 190, 0.99);
-      box-shadow: inset 0 -1px rgba(255, 255, 255, 0.62);
-    }
-
-    .media-mask--admin-control {
-      top: 4.4%;
-      left: 90.5%;
-      width: 2.35%;
-      height: 4.9%;
-      border-radius: 50%;
-      background: rgba(186, 204, 190, 0.99);
-      box-shadow: none;
-    }
-
     .showcase-demo-actions,
     .showcase-gallery-controls {
       position: absolute;
@@ -1694,7 +1634,6 @@
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="닫기">✕</button>
     <div class="lightbox-stage" id="lightboxStage">
       <img id="lightboxImg" src="" alt="" />
-      <div id="lightboxMasks" aria-hidden="true"></div>
     </div>
   </div>
 
@@ -1799,8 +1738,7 @@
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
-          width: "min(1080px, 100%)",
-          masks: ["ai-settings", "admin-control"]
+          width: "min(1080px, 100%)"
         },
         features: [
           "현재 업무 상태 확인",
@@ -1819,8 +1757,7 @@
               {
                 src: "images/04-dashboard-calendar.png",
                 alt: "PLAN-A Dashboard Calendar 및 일정 관리 화면",
-                caption: "Calendar에서 일정과 마감일을 한 화면에서 확인합니다.",
-                masks: ["ai-settings", "admin-control"]
+                caption: "Calendar에서 일정과 마감일을 한 화면에서 확인합니다."
               }
             ]
           }
@@ -1838,8 +1775,7 @@
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
-          width: "min(1080px, 100%)",
-          masks: ["ai-settings"]
+          width: "min(1080px, 100%)"
         }
       },
       {
@@ -1854,8 +1790,7 @@
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
-          width: "min(1080px, 100%)",
-          masks: ["ai-settings"]
+          width: "min(1080px, 100%)"
         }
       },
       {
@@ -1870,8 +1805,7 @@
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
-          width: "min(1080px, 100%)",
-          masks: ["ai-settings"]
+          width: "min(1080px, 100%)"
         },
         demos: [
           {
@@ -1911,8 +1845,7 @@
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
-          width: "min(1080px, 100%)",
-          masks: ["ai-settings"]
+          width: "min(1080px, 100%)"
         }
       },
       {
@@ -1927,8 +1860,7 @@
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
-          width: "min(1080px, 100%)",
-          masks: ["ai-settings"]
+          width: "min(1080px, 100%)"
         }
       },
       {
@@ -1943,8 +1875,7 @@
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
-          width: "min(1080px, 100%)",
-          masks: ["ai-settings-space"]
+          width: "min(1080px, 100%)"
         },
         features: ["프로젝트관리", "설비운영(개발중)"],
         demos: [
@@ -1972,8 +1903,7 @@
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
-          width: "min(1080px, 100%)",
-          masks: ["ai-settings"]
+          width: "min(1080px, 100%)"
         }
       },
       {
@@ -1988,18 +1918,17 @@
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
-          width: "min(1080px, 100%)",
-          masks: ["ai-settings"]
+          width: "min(1080px, 100%)"
         },
         demos: [
           { id: "ai-briefing", label: "AI 브리핑", title: "Graph 맥락을 AI 브리핑으로 요약", description: "그래프에 연결된 업무 맥락과 확인할 내용을 같은 화면에서 빠르게 요약합니다.", frames: [
-            { src: "images/12-graph-ai-briefing.png", alt: "PLAN-A Graph AI 브리핑 팝업", caption: "AI 브리핑 상세 보기", masks: ["ai-settings"] }
+            { src: "images/12-graph-ai-briefing.png", alt: "PLAN-A Graph AI 브리핑 팝업", caption: "AI 브리핑 상세 보기" }
           ] },
           { id: "target-view", label: "확인 대상 보기", title: "확인이 필요한 대상을 그래프에서 표시", description: "확인 대상 보기를 사용해 주의가 필요한 업무를 전체 관계 속에서 구분합니다.", frames: [
-            { src: "images/12-graph-target-view.png", alt: "PLAN-A Graph 확인 대상 보기 화면", caption: "전체 Graph 안의 확인 대상 표시", masks: ["ai-settings"] }
+            { src: "images/12-graph-target-view.png", alt: "PLAN-A Graph 확인 대상 보기 화면", caption: "전체 Graph 안의 확인 대상 표시" }
           ] },
           { id: "target-only", label: "확인 대상만 보기", title: "확인 대상만 모아 집중해서 보기", description: "확인이 필요한 항목만 남겨 복잡한 Graph에서도 우선 확인할 업무에 집중합니다.", frames: [
-            { src: "images/12-graph-target-only.png", alt: "PLAN-A Graph 확인 대상만 보기 화면", caption: "확인 대상만 필터링한 Graph", masks: ["ai-settings"] }
+            { src: "images/12-graph-target-only.png", alt: "PLAN-A Graph 확인 대상만 보기 화면", caption: "확인 대상만 필터링한 Graph" }
           ] },
           { id: "zoom", label: "크게보기", title: "Graph를 크게 열어 관계 탐색", description: "큰 화면에서 노드와 연결 관계를 더 넓게 살펴볼 수 있습니다.", frames: [
             { src: "images/12-graph-zoom.png", alt: "PLAN-A Graph 크게보기 화면", caption: "Graph 크게보기" }
@@ -2021,8 +1950,7 @@
           fit: "contain",
           position: "center",
           aspect: "16 / 9",
-          width: "min(920px, 100%)",
-          masks: ["ai-settings-theme"]
+          width: "min(920px, 100%)"
         }
       },
       {
@@ -2037,8 +1965,7 @@
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
-          width: "min(1080px, 100%)",
-          masks: ["ai-settings"]
+          width: "min(1080px, 100%)"
         }
       },
       {
@@ -2053,8 +1980,7 @@
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
-          width: "min(1080px, 100%)",
-          masks: ["ai-settings"]
+          width: "min(1080px, 100%)"
         }
       },
       {
@@ -2069,8 +1995,7 @@
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
-          width: "min(1080px, 100%)",
-          masks: ["ai-settings", "image-test"]
+          width: "min(1080px, 100%)"
         },
         features: [
           "현재 프로젝트 상태 요약",
@@ -2082,10 +2007,10 @@
         ],
         demos: [
           { id: "summary-report", label: "종합보고서 생성", title: "프로젝트 종합보고서 생성", description: "프로젝트 데이터와 기록을 분석해 회의와 인수인계에 활용할 종합보고서를 준비합니다.", frames: [
-            { src: "images/16-ai-report-summary.png", alt: "PLAN-A AI Report 종합보고서 생성 화면", caption: "종합보고서 생성", masks: ["ai-settings", "image-test"] }
+            { src: "images/16-ai-report-summary.png", alt: "PLAN-A AI Report 종합보고서 생성 화면", caption: "종합보고서 생성" }
           ] },
           { id: "free-question", label: "AI 자유질문", title: "프로젝트 맥락을 바탕으로 AI에게 자유질문", description: "마감 일정, 진행 상태, 다음 행동처럼 필요한 내용을 프로젝트 맥락에 맞춰 질문할 수 있습니다.", frames: [
-            { src: "images/16-ai-report-free-question.png", alt: "PLAN-A AI Report AI 자유질문 화면", caption: "AI 자유질문", masks: ["ai-settings", "image-test"] }
+            { src: "images/16-ai-report-free-question.png", alt: "PLAN-A AI Report AI 자유질문 화면", caption: "AI 자유질문" }
           ] }
         ]
       },
@@ -2098,7 +2023,7 @@
         gallery: {
           label: "Templates 화면",
           frames: [
-            { src: "images/17-templates-main.png", alt: "PLAN-A 프로젝트 최초 생성 Templates 화면", caption: "PM·개발·리포트 목적에 맞는 Template을 살펴봅니다.", masks: ["ai-settings"] }
+            { src: "images/17-templates-main.png", alt: "PLAN-A 프로젝트 최초 생성 Templates 화면", caption: "PM·개발·리포트 목적에 맞는 Template을 살펴봅니다." }
           ]
         }
       },
@@ -2443,20 +2368,12 @@
       `;
     }
 
-    function renderMediaMasks(masks) {
-      return (masks || []).map(function (mask) {
-        return `<span class="media-mask media-mask--${escapeHtml(mask)}" aria-hidden="true"></span>`;
-      }).join("");
-    }
-
     function renderMediaHtml(slideData, isWide) {
       const media = slideData.media || {};
       const fit = media.fit || "contain";
       const position = media.position || "center";
       const aspect = media.aspect || "2 / 1";
       const width = media.width || "min(1080px, 100%)";
-      const masks = media.masks || [];
-
       const mediaStyle = `--media-fit: ${fit}; --media-position: ${position}; --media-aspect: ${aspect}; --media-width: ${width};`;
 
       return slideData.media
@@ -2465,9 +2382,7 @@
             <img
               src="${escapeHtml(slideData.media.src)}"
               alt="${escapeHtml(slideData.media.alt || "PLAN-A 화면 예시")}"
-              data-media-masks="${escapeHtml(masks.join(" "))}"
             />
-            ${renderMediaMasks(masks)}
           </div>
         `
         : `
@@ -2650,7 +2565,6 @@
               <div class="showcase-dialog-visual">
                 <div class="showcase-dialog-stage">
                   <img src="" alt="" />
-                  <div class="showcase-dialog-masks" aria-hidden="true"></div>
                 </div>
                 <p class="showcase-dialog-caption"></p>
                 <div class="showcase-dialog-frame-nav">
@@ -2835,15 +2749,9 @@
       galleryState.current = Math.max(0, Math.min(nextIndex, frames.length - 1));
       const frame = frames[galleryState.current];
       const image = galleryState.element.querySelector("img");
-      const media = galleryState.element.querySelector(".visual-media");
 
       image.src = frame.src;
       image.alt = frame.alt || "PLAN-A Templates 화면";
-      image.dataset.mediaMasks = (frame.masks || []).join(" ");
-      media.querySelectorAll(".media-mask").forEach(function (mask) {
-        mask.remove();
-      });
-      media.insertAdjacentHTML("beforeend", renderMediaMasks(frame.masks));
 
       galleryState.position.textContent = `${galleryState.current + 1} / ${frames.length}`;
       galleryState.previous.disabled = galleryState.current === 0;
@@ -2868,7 +2776,6 @@
       state.dialogImage.src = frame.src;
       state.dialogImage.alt = frame.alt || demo.title || "PLAN-A 기능 상세 화면";
       state.dialogCaption.textContent = frame.caption || "";
-      state.dialogMasks.innerHTML = renderMediaMasks(frame.masks);
       state.dialogPosition.textContent = `${state.dialogFrame + 1} / ${frames.length}`;
       state.dialogPrevious.disabled = state.dialogFrame === 0;
       state.dialogNext.disabled = state.dialogFrame === frames.length - 1;
@@ -2905,7 +2812,6 @@
       state.dialog.hidden = true;
       state.dialog.setAttribute("aria-hidden", "true");
       state.dialogImage.src = "";
-      state.dialogMasks.innerHTML = "";
       state.dialogDemo = null;
       document.body.classList.remove("showcase-dialog-open");
 
@@ -2946,7 +2852,6 @@
         dialogDescription: dialog.querySelector(".showcase-dialog-description"),
         dialogDetails: dialog.querySelector(".showcase-dialog-details"),
         dialogImage: dialog.querySelector(".showcase-dialog-stage img"),
-        dialogMasks: dialog.querySelector(".showcase-dialog-masks"),
         dialogCaption: dialog.querySelector(".showcase-dialog-caption"),
         dialogPosition: dialog.querySelector(".showcase-dialog-position"),
         dialogPrevious: dialog.querySelector('[data-dialog-direction="-1"]'),
@@ -3132,13 +3037,11 @@
 
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightboxImg");
-    const lightboxMasks = document.getElementById("lightboxMasks");
     const lightboxClose = document.getElementById("lightboxClose");
 
-    function openLightbox(src, alt, masks) {
+    function openLightbox(src, alt) {
       lightboxImg.src = src;
       lightboxImg.alt = alt || "";
-      lightboxMasks.innerHTML = renderMediaMasks(masks);
       lightbox.classList.add("open");
       lightbox.setAttribute("aria-hidden", "false");
       document.body.classList.add("lightbox-open");
@@ -3149,7 +3052,6 @@
       lightbox.setAttribute("aria-hidden", "true");
       document.body.classList.remove("lightbox-open");
       lightboxImg.src = "";
-      lightboxMasks.innerHTML = "";
     }
 
     function isLightboxOpen() {
@@ -3159,8 +3061,7 @@
     deck.addEventListener("click", function (event) {
       const img = event.target.closest(".visual-media img, .hero-shot img");
       if (!img) return;
-      const masks = (img.dataset.mediaMasks || "").split(/\s+/).filter(Boolean);
-      openLightbox(img.src, img.alt, masks);
+      openLightbox(img.src, img.alt);
     });
 
     lightbox.addEventListener("click", function (event) {

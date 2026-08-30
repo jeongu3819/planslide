@@ -687,6 +687,19 @@
       margin-top: 16px;
     }
 
+    .slide.concept-slide {
+      padding-bottom: 86px;
+    }
+
+    .slide.concept-slide .concept-graph {
+      height: clamp(260px, 34vh, 320px);
+      margin-top: 14px;
+    }
+
+    .slide.concept-slide .concept-quote {
+      margin-top: 10px;
+    }
+
     .quote {
       font-size: clamp(32px, 3.7vw, 52px);
       line-height: 1.26;
@@ -837,6 +850,40 @@
       letter-spacing: -0.022em;
     }
 
+    .showcase-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px 12px;
+      margin: 15px 0 0;
+      padding: 0;
+      list-style: none;
+      color: rgba(226, 238, 252, 0.8);
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+
+    .showcase-highlights li {
+      position: relative;
+      padding-left: 12px;
+    }
+
+    .showcase-highlights li::before {
+      content: "";
+      position: absolute;
+      top: 0.52em;
+      left: 0;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(130, 200, 255, 0.82);
+    }
+
+    .showcase-visual,
+    .showcase-gallery {
+      position: relative;
+      min-width: 0;
+    }
+
     .showcase-item .visual-media.wide {
       width: 100%;
       max-height: 360px;
@@ -847,6 +894,253 @@
 
     .showcase-item .visual-media.wide img {
       border-radius: 15px;
+    }
+
+    .visual-media {
+      position: relative;
+    }
+
+    .media-mask {
+      position: absolute;
+      z-index: 2;
+      pointer-events: none;
+      background: rgba(39, 79, 52, 0.98);
+      box-shadow: inset 0 1px rgba(255, 255, 255, 0.025);
+    }
+
+    .media-mask--ai-settings {
+      top: 41.5%;
+      left: 0;
+      width: 13.8%;
+      height: 7.2%;
+    }
+
+    .media-mask--ai-settings-space {
+      top: 46.2%;
+      left: 0;
+      width: 13.8%;
+      height: 7.6%;
+    }
+
+    .visual-media .media-mask--ai-settings-theme {
+      top: 41.5%;
+      left: 30.8%;
+      width: 15.6%;
+      height: 7.2%;
+    }
+
+    .lightbox-stage .media-mask--ai-settings-theme,
+    .showcase-dialog-stage .media-mask--ai-settings-theme {
+      top: 41.5%;
+      left: 0;
+      width: 40.5%;
+      height: 7.2%;
+    }
+
+    .media-mask--image-test {
+      top: 22.1%;
+      left: 27.6%;
+      width: 11.8%;
+      height: 6.8%;
+      background: rgba(185, 205, 190, 0.99);
+      box-shadow: inset 0 -1px rgba(255, 255, 255, 0.62);
+    }
+
+    .media-mask--admin-control {
+      top: 4.4%;
+      left: 90.5%;
+      width: 2.35%;
+      height: 4.9%;
+      border-radius: 50%;
+      background: rgba(186, 204, 190, 0.99);
+      box-shadow: none;
+    }
+
+    .showcase-demo-actions,
+    .showcase-gallery-controls {
+      position: absolute;
+      z-index: 5;
+      right: 14px;
+      bottom: 14px;
+      left: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 7px;
+      pointer-events: none;
+    }
+
+    .showcase-demo-trigger,
+    .showcase-gallery-button {
+      padding: 7px 10px;
+      border-color: rgba(210, 232, 255, 0.38);
+      border-radius: 10px;
+      background: rgba(6, 16, 30, 0.88);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.22);
+      font-size: 11.5px;
+      line-height: 1.2;
+      pointer-events: auto;
+    }
+
+    .showcase-demo-trigger:hover,
+    .showcase-gallery-button:hover {
+      border-color: rgba(130, 200, 255, 0.68);
+      background: rgba(15, 33, 56, 0.94);
+    }
+
+    .showcase-demo-trigger::after {
+      content: " ↗";
+      color: rgba(130, 200, 255, 0.9);
+    }
+
+    .showcase-gallery-controls {
+      align-items: center;
+    }
+
+    .showcase-gallery-position {
+      padding: 6px 9px;
+      border-radius: 9px;
+      background: rgba(6, 16, 30, 0.86);
+      color: rgba(226, 238, 252, 0.88);
+      font-size: 11px;
+      font-weight: 700;
+      pointer-events: auto;
+    }
+
+    .showcase-gallery-button:disabled {
+      display: none;
+    }
+
+    .showcase-dialog {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(4, 9, 19, 0.9);
+      backdrop-filter: blur(12px);
+    }
+
+    .showcase-dialog.open {
+      display: flex;
+    }
+
+    .showcase-dialog-panel {
+      position: relative;
+      width: min(1030px, 100%);
+      max-height: 100%;
+      display: grid;
+      grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr);
+      gap: 22px;
+      padding: 24px;
+      overflow: auto;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(18, 33, 55, 0.98), rgba(8, 18, 34, 0.98));
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.46);
+    }
+
+    .showcase-dialog-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      padding: 8px 11px;
+      line-height: 1;
+    }
+
+    .showcase-dialog-copy {
+      align-self: center;
+      padding-right: 6px;
+    }
+
+    .showcase-dialog-kicker {
+      margin-bottom: 8px;
+      color: rgba(130, 200, 255, 0.9);
+      font-size: 12px;
+      font-weight: 760;
+    }
+
+    .showcase-dialog-title {
+      margin: 0 38px 10px 0;
+      font-size: clamp(22px, 2.1vw, 30px);
+    }
+
+    .showcase-dialog-description,
+    .showcase-dialog-caption {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .showcase-dialog-details {
+      display: grid;
+      gap: 7px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+      color: rgba(232, 241, 252, 0.86);
+      font-size: 13px;
+      line-height: 1.42;
+    }
+
+    .showcase-dialog-details li::before {
+      content: "✓";
+      margin-right: 7px;
+      color: var(--green);
+    }
+
+    .showcase-dialog-visual {
+      min-width: 0;
+    }
+
+    .showcase-dialog-stage {
+      position: relative;
+      display: inline-flex;
+      max-width: 100%;
+      max-height: 410px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      background: #c7d6cb;
+    }
+
+    .showcase-dialog-stage img {
+      display: block;
+      max-width: 100%;
+      max-height: 410px;
+      object-fit: contain;
+    }
+
+    .showcase-dialog-caption {
+      min-height: 21px;
+      margin-top: 8px;
+    }
+
+    .showcase-dialog-frame-nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 9px;
+    }
+
+    .showcase-dialog-frame-nav button {
+      padding: 7px 10px;
+    }
+
+    .showcase-dialog-position {
+      min-width: 42px;
+      color: rgba(226, 238, 252, 0.78);
+      font-size: 11.5px;
+      font-weight: 720;
+      text-align: center;
+    }
+
+    body.showcase-dialog-open .controls {
+      visibility: hidden;
     }
 
     .showcase-feature-panel {
@@ -1056,6 +1350,13 @@
       }
     }
 
+    .lightbox-stage {
+      position: relative;
+      display: inline-flex;
+      max-width: 94vw;
+      max-height: 90vh;
+    }
+
     .lightbox img {
       max-width: 94vw;
       max-height: 90vh;
@@ -1137,6 +1438,10 @@
         justify-content: center;
         gap: 10px;
         margin-top: 18px;
+      }
+
+      .slide.concept-slide {
+        padding-bottom: 84px;
       }
 
       .cg-lines {
@@ -1259,6 +1564,12 @@
         line-height: 1.48;
       }
 
+      .showcase-highlights {
+        gap: 5px 10px;
+        margin-top: 10px;
+        font-size: 11.5px;
+      }
+
       .showcase-item .visual-media.wide {
         max-height: min(260px, 34svh);
         padding: 6px;
@@ -1267,6 +1578,48 @@
 
       .showcase-item .visual-media.wide img {
         border-radius: 12px;
+      }
+
+      .showcase-demo-actions,
+      .showcase-gallery-controls {
+        right: 8px;
+        bottom: 8px;
+        left: 8px;
+        gap: 5px;
+      }
+
+      .showcase-demo-trigger,
+      .showcase-gallery-button {
+        padding: 6px 8px;
+        font-size: 10.5px;
+      }
+
+      .showcase-dialog {
+        padding: 8px;
+      }
+
+      .showcase-dialog-panel {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 18px;
+        border-radius: 18px;
+      }
+
+      .showcase-dialog-copy {
+        padding-right: 0;
+      }
+
+      .showcase-dialog-title {
+        font-size: 21px;
+      }
+
+      .showcase-dialog-stage,
+      .showcase-dialog-stage img {
+        max-height: 34svh;
+      }
+
+      .showcase-dialog-details {
+        margin-top: 10px;
       }
 
       .showcase-feature-panel {
@@ -1339,7 +1692,10 @@
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded image" aria-hidden="true">
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="닫기">✕</button>
-    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-stage" id="lightboxStage">
+      <img id="lightboxImg" src="" alt="" />
+      <div id="lightboxMasks" aria-hidden="true"></div>
+    </div>
   </div>
 
   <script>
@@ -1432,132 +1788,229 @@
         ]
       },
       {
+        id: "dashboard",
         eyebrow: "04 · Dashboard",
         title: "Dashboard에서 현재 업무 상태를 바로 확인합니다",
-        body: "오늘 해야 할 일, 미완료 작업, 우선순위 높은 항목, 프로젝트 현황을 한 화면에서 확인할 수 있습니다.",
+        body: "오늘 해야 할 일, 미완료 작업, 우선순위 높은 항목, 프로젝트 현황을 한 화면에서 확인하고 Calendar에서 단발 일정과 마감일도 함께 관리할 수 있습니다.",
         layout: "wide",
         media: {
-          src: "images/dashboard.png",
+          src: "images/04-dashboard-main.png",
           alt: "PLAN-A Dashboard 화면",
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
-          width: "min(1080px, 100%)"
-        }
+          width: "min(1080px, 100%)",
+          masks: ["ai-settings", "admin-control"]
+        },
+        features: [
+          "현재 업무 상태 확인",
+          "Calendar 화면 확인",
+          "단발 일정 관리",
+          "일정 및 마감일 관리"
+        ],
+        demos: [
+          {
+            id: "calendar-detail",
+            label: "Calendar 일정 상세",
+            title: "Dashboard 안에서 일정 상세 확인",
+            description: "소개용 상세 보기입니다. Calendar의 일정 또는 마감 항목을 선택하면 같은 화면에서 일정 정보를 확인하는 흐름을 보여줍니다.",
+            details: ["일정 제목과 날짜·기간 확인", "연결된 담당 업무 확인", "단발 일정과 마감 일정의 상세 내용 확인"],
+            frames: [
+              {
+                src: "images/04-dashboard-calendar.png",
+                alt: "PLAN-A Dashboard Calendar 및 일정 관리 화면",
+                caption: "Calendar에서 일정과 마감일을 한 화면에서 확인합니다.",
+                masks: ["ai-settings", "admin-control"]
+              }
+            ]
+          }
+        ]
       },
       {
+        id: "roadmap-overview",
         eyebrow: "05 · Roadmap Overview",
         title: "전체 Roadmap으로 프로젝트 흐름을 한눈에 봅니다",
         body: "프로젝트와 하위 업무가 어느 시점에 진행되는지 타임라인 형태로 확인하고, 일정의 병목과 지연 가능성을 빠르게 파악할 수 있습니다.",
         layout: "wide",
         media: {
-          src: "images/roadmap-overview.png",
+          src: "images/05-roadmap-overview.png",
           alt: "PLAN-A 전체 Roadmap 화면",
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
-          width: "min(1080px, 100%)"
+          width: "min(1080px, 100%)",
+          masks: ["ai-settings"]
         }
       },
       {
+        id: "group-management",
         eyebrow: "06 · Group Management",
         title: "구성원과 그룹을 업무 단위로 관리합니다",
         body: "업무에 참여하는 구성원을 그룹으로 묶고, 프로젝트 생성이나 권한 설정 시 필요한 사람들을 더 쉽게 관리할 수 있습니다.",
         layout: "wide",
         media: {
-          src: "images/group-management.png",
+          src: "images/06-group-management.png",
           alt: "PLAN-A 구성원 그룹화 화면",
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
-          width: "min(1080px, 100%)"
+          width: "min(1080px, 100%)",
+          masks: ["ai-settings"]
         }
       },
       {
+        id: "project-board",
         eyebrow: "07 · Project Board",
         title: "Board에서 업무 상태를 직관적으로 관리합니다",
         body: "To Do, In Progress, Done 같은 상태별로 Task를 나누어 보고, 현재 어떤 일이 진행 중인지 한눈에 확인할 수 있습니다.",
         layout: "wide",
         media: {
-          src: "images/board.png",
-          alt: "PLAN-A Board 화면",
+          src: "images/07-board-main.png",
+          alt: "PLAN-A Project Board 화면",
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
-          width: "min(1080px, 100%)"
-        }
+          width: "min(1080px, 100%)",
+          masks: ["ai-settings"]
+        },
+        demos: [
+          {
+            id: "custom-mode",
+            label: "Custom Mode",
+            title: "단계별 완료 조건과 자동 이동 설정",
+            description: "각 Board 단계의 이름과 설명, 완료 조건을 설정하고 조건을 만족한 Task가 다음 단계로 자동 이동하도록 구성할 수 있습니다.",
+            details: ["각 단계의 완료 조건 설정", "조건 충족 시 다음 단계로 자동 이동", "Board 단계 이름과 세부 설명 설정"],
+            frames: [
+              { src: "images/07-board-custom-mode-main.png", alt: "PLAN-A Project Board Custom Mode 대표 화면", caption: "Custom Mode 진입 화면" },
+              { src: "images/07-board-custom-mode-01.png", alt: "PLAN-A Custom Mode 첫 번째 설정 팝업", caption: "단계별 설정을 여는 첫 번째 화면" },
+              { src: "images/07-board-custom-mode-02.png", alt: "PLAN-A Custom Mode 단계 조건 설정 화면", caption: "단계 이름·설명·완료 조건을 구성하는 화면" }
+            ]
+          },
+          {
+            id: "smart-import",
+            label: "Smart Import",
+            title: "텍스트 또는 파일로 Task 가져오기",
+            description: "Smart Import에서 텍스트를 붙여넣거나 CSV/XLSX 파일을 첨부해 여러 Task를 빠르게 준비할 수 있습니다.",
+            details: ["텍스트 붙여넣기", "CSV/XLSX 파일 첨부"],
+            frames: [
+              { src: "images/07-board-smart-import-text.png", alt: "PLAN-A Smart Import 텍스트 붙여넣기 팝업", caption: "텍스트 붙여넣기 방식" },
+              { src: "images/07-board-smart-import-file.png", alt: "PLAN-A Smart Import CSV XLSX 파일 첨부 팝업", caption: "CSV/XLSX 파일 첨부 방식" }
+            ]
+          }
+        ]
       },
       {
+        id: "weekly-progress",
         eyebrow: "08 · Weekly Progress",
         title: "주차별 진행 상황으로 반복 업무를 정리합니다",
-        body: "매주 반복되는 업무나 보고 루틴을 주차별로 정리해 진행 상태와 담당 업무를 쉽게 확인할 수 있습니다.",
+        body: "Project Board 안의 ‘주차별 진행사항’에서 매주 반복되는 업무나 보고 루틴을 주차별로 정리해 진행 상태와 담당 업무를 쉽게 확인할 수 있습니다.",
         layout: "wide",
         media: {
-          src: "images/weekly-progress.png",
-          alt: "PLAN-A 주차별 진행 상황 화면",
+          src: "images/08-weekly-progress.png",
+          alt: "PLAN-A Project Board 주차별 진행사항 화면",
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
-          width: "min(1080px, 100%)"
+          width: "min(1080px, 100%)",
+          masks: ["ai-settings"]
         }
       },
       {
+        id: "task-list",
         eyebrow: "09 · Task List",
         title: "List 화면에서 모든 업무를 표처럼 확인합니다",
         body: "Task 제목, 상태, 우선순위, 마감일을 한 번에 확인할 수 있어 업무 누락이나 지연 항목을 빠르게 찾을 수 있습니다.",
         layout: "wide",
         media: {
-          src: "images/list.png",
+          src: "images/09-task-list.png",
           alt: "PLAN-A List 화면",
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
-          width: "min(1080px, 100%)"
+          width: "min(1080px, 100%)",
+          masks: ["ai-settings"]
         }
       },
       {
-        eyebrow: "10 · Calendar",
-        title: "Calendar에서 일정과 마감일을 함께 봅니다",
-        body: "월간 Calendar로 업무 일정을 확인하고, 특정 날짜에 예정된 Task를 바로 확인할 수 있습니다.",
+        id: "space-management",
+        eyebrow: "10 · Space Management",
+        title: "Space를 운영 목적에 맞게 구성합니다",
+        body: "업무 단위별 Space를 관리하고, 새 공간을 만들 때 프로젝트관리 또는 설비운영(개발중) 목적을 선택할 수 있습니다.",
         layout: "wide",
         media: {
-          src: "images/calendar.png",
-          alt: "PLAN-A Calendar 화면",
+          src: "images/10-space-management.png",
+          alt: "PLAN-A Space 관리 화면",
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
-          width: "min(1080px, 100%)"
-        }
+          width: "min(1080px, 100%)",
+          masks: ["ai-settings-space"]
+        },
+        features: ["프로젝트관리", "설비운영(개발중)"],
+        demos: [
+          {
+            id: "create-space",
+            label: "새 공간 만들기",
+            title: "운영 목적을 선택해 새 Space 만들기",
+            description: "새 공간 만들기에서 공간 이름과 설명, 멤버를 지정하고 운영 목적을 선택하는 흐름을 확인할 수 있습니다.",
+            details: ["프로젝트관리: PM 중심의 일정·진행 관리", "설비운영(개발중): 설비 점검·PM·약품 관리"],
+            frames: [
+              { src: "images/10-space-create.png", alt: "PLAN-A 새 공간 만들기 팝업과 운영 목적 선택 화면", caption: "프로젝트관리 또는 설비운영(개발중)을 선택합니다." }
+            ]
+          }
+        ]
       },
       {
+        id: "roadmap-view",
         eyebrow: "11 · Roadmap View",
         title: "Week·Month·Quarter 단위로 Roadmap을 전환합니다",
         body: "업무 기간에 따라 주간, 월간, 분기 단위로 Roadmap을 전환해 장기 프로젝트와 단기 실행 업무를 함께 관리할 수 있습니다.",
         layout: "wide",
         media: {
-          src: "images/roadmap-timeline.png",
+          src: "images/11-roadmap-view.png",
           alt: "PLAN-A Roadmap 화면",
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
-          width: "min(1080px, 100%)"
+          width: "min(1080px, 100%)",
+          masks: ["ai-settings"]
         }
       },
       {
+        id: "graph",
         eyebrow: "12 · Graph",
         title: "Graph로 업무 관계와 흐름을 시각화합니다",
         body: "Project, Subproject, Task, Note, Attachment의 관계를 그래프로 확인해 업무 간 연결성과 병목 지점을 쉽게 파악할 수 있습니다.",
         layout: "wide",
         media: {
-          src: "images/graph.png",
+          src: "images/12-graph-main.png",
           alt: "PLAN-A Graph 화면",
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
-          width: "min(1080px, 100%)"
-        }
+          width: "min(1080px, 100%)",
+          masks: ["ai-settings"]
+        },
+        demos: [
+          { id: "ai-briefing", label: "AI 브리핑", title: "Graph 맥락을 AI 브리핑으로 요약", description: "그래프에 연결된 업무 맥락과 확인할 내용을 같은 화면에서 빠르게 요약합니다.", frames: [
+            { src: "images/12-graph-ai-briefing.png", alt: "PLAN-A Graph AI 브리핑 팝업", caption: "AI 브리핑 상세 보기", masks: ["ai-settings"] }
+          ] },
+          { id: "target-view", label: "확인 대상 보기", title: "확인이 필요한 대상을 그래프에서 표시", description: "확인 대상 보기를 사용해 주의가 필요한 업무를 전체 관계 속에서 구분합니다.", frames: [
+            { src: "images/12-graph-target-view.png", alt: "PLAN-A Graph 확인 대상 보기 화면", caption: "전체 Graph 안의 확인 대상 표시", masks: ["ai-settings"] }
+          ] },
+          { id: "target-only", label: "확인 대상만 보기", title: "확인 대상만 모아 집중해서 보기", description: "확인이 필요한 항목만 남겨 복잡한 Graph에서도 우선 확인할 업무에 집중합니다.", frames: [
+            { src: "images/12-graph-target-only.png", alt: "PLAN-A Graph 확인 대상만 보기 화면", caption: "확인 대상만 필터링한 Graph", masks: ["ai-settings"] }
+          ] },
+          { id: "zoom", label: "크게보기", title: "Graph를 크게 열어 관계 탐색", description: "큰 화면에서 노드와 연결 관계를 더 넓게 살펴볼 수 있습니다.", frames: [
+            { src: "images/12-graph-zoom.png", alt: "PLAN-A Graph 크게보기 화면", caption: "Graph 크게보기" }
+          ] },
+          { id: "zoom-target-view", label: "크게보기 + 확인 대상", title: "크게보기 상태에서 확인 대상 보기", description: "확대된 Graph에서도 확인 대상 표시를 유지해 필요한 업무를 놓치지 않습니다.", frames: [
+            { src: "images/12-graph-zoom-target-view.png", alt: "PLAN-A Graph 크게보기 상태의 확인 대상 보기 화면", caption: "크게보기와 확인 대상 보기를 함께 사용한 화면" }
+          ] }
+        ]
       },
       {
+        id: "theme-preset",
         eyebrow: "13 · Theme Preset",
         title: "업무 환경에 맞게 테마를 선택할 수 있습니다",
         body: "사용자는 프리셋을 선택해 배경, 사이드바, 카드 톤을 한 번에 바꾸고 자신에게 편한 화면 환경으로 사용할 수 있습니다.",
@@ -1568,40 +2021,57 @@
           fit: "contain",
           position: "center",
           aspect: "16 / 9",
-          width: "min(920px, 100%)"
+          width: "min(920px, 100%)",
+          masks: ["ai-settings-theme"]
         }
       },
       {
+        id: "project-settings",
         eyebrow: "14 · Project Settings",
         title: "프로젝트 정보와 멤버를 한 곳에서 관리합니다",
         body: "프로젝트 이름, 설명, 멤버, 역할, 공개 범위 등을 설정 화면에서 관리할 수 있어 운영 중인 프로젝트를 안정적으로 관리할 수 있습니다.",
         layout: "wide",
         media: {
-          src: "images/project-settings-1.png",
-          alt: "PLAN-A 프로젝트 관리 설정 화면 1",
+          src: "images/14-project-settings-main.png",
+          alt: "PLAN-A 프로젝트 정보 멤버 역할 공개 범위 설정 화면",
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
-          width: "min(1080px, 100%)"
+          width: "min(1080px, 100%)",
+          masks: ["ai-settings"]
         }
       },
       {
+        id: "permission-settings",
         eyebrow: "15 · Permission Settings",
         title: "권한 설정으로 업무 데이터를 안전하게 관리합니다",
         body: "작성, 수정, 조회, 파일 권한을 프로젝트별로 설정하고, 필요 시 공간 이동이나 프로젝트 삭제 같은 관리 기능도 통제할 수 있습니다.",
         layout: "wide",
         media: {
-          src: "images/project-settings-2.png",
-          alt: "PLAN-A 프로젝트 관리 설정 화면 2",
+          src: "images/15-permission-settings-main.png",
+          alt: "PLAN-A 프로젝트별 작성 수정 조회 파일 권한 설정 화면",
           fit: "contain",
           position: "center",
           aspect: "2 / 1",
-          width: "min(1080px, 100%)"
+          width: "min(1080px, 100%)",
+          masks: ["ai-settings"]
         }
       },
       {
+        id: "ai-report",
         eyebrow: "16 · AI Report",
         title: "AI 요약으로 인수인계와 회의 준비를 줄입니다",
+        body: "프로젝트 데이터를 바탕으로 종합보고서를 만들고, AI 자유질문으로 현재 상태와 다음 행동을 빠르게 확인합니다.",
+        layout: "wide",
+        media: {
+          src: "images/16-ai-report-summary.png",
+          alt: "PLAN-A AI Report 종합보고서 생성 화면",
+          fit: "contain",
+          position: "center",
+          aspect: "2 / 1",
+          width: "min(1080px, 100%)",
+          masks: ["ai-settings", "image-test"]
+        },
         features: [
           "현재 프로젝트 상태 요약",
           "완료·진행·지연 Task 정리",
@@ -1609,23 +2079,45 @@
           "담당자별 현황 요약",
           "다음에 해야 할 일 추천",
           "인수인계 핵심 내용 자동 정리"
+        ],
+        demos: [
+          { id: "summary-report", label: "종합보고서 생성", title: "프로젝트 종합보고서 생성", description: "프로젝트 데이터와 기록을 분석해 회의와 인수인계에 활용할 종합보고서를 준비합니다.", frames: [
+            { src: "images/16-ai-report-summary.png", alt: "PLAN-A AI Report 종합보고서 생성 화면", caption: "종합보고서 생성", masks: ["ai-settings", "image-test"] }
+          ] },
+          { id: "free-question", label: "AI 자유질문", title: "프로젝트 맥락을 바탕으로 AI에게 자유질문", description: "마감 일정, 진행 상태, 다음 행동처럼 필요한 내용을 프로젝트 맥락에 맞춰 질문할 수 있습니다.", frames: [
+            { src: "images/16-ai-report-free-question.png", alt: "PLAN-A AI Report AI 자유질문 화면", caption: "AI 자유질문", masks: ["ai-settings", "image-test"] }
+          ] }
         ]
       },
       {
-        eyebrow: "17 · VOC",
-        title: "사용하면서 개선사항을 남기면 계속 좋아집니다",
-        quote: "PLAN-A는 사용자 VOC를 기반으로 계속 개선할 예정입니다!\n불편한 점이나 추가 요청은 ‘개선 요청’에 남겨주세요.",
+        id: "templates",
+        eyebrow: "17 · Templates",
+        title: "Templates로 첫 프로젝트를 빠르게 시작합니다",
+        body: "프로젝트를 처음 만들 때 업무 목적에 맞는 Template을 참고해 기본 구조와 작업 흐름을 빠르게 구성할 수 있습니다.",
+        layout: "wide",
+        gallery: {
+          label: "Templates 화면",
+          frames: [
+            { src: "images/17-templates-main.png", alt: "PLAN-A 프로젝트 최초 생성 Templates 화면", caption: "PM·개발·리포트 목적에 맞는 Template을 살펴봅니다.", masks: ["ai-settings"] }
+          ]
+        }
+      },
+      {
+        eyebrow: "18 · VOC 및 FAQ",
+        title: "문의부터 개선 요청까지 한곳에서 해결합니다",
+        quote: "VOC 및 FAQ에서 사용방법과 주요 기능 설명을 확인하고, 필요한 문의·개선 요청·오류 제보를 남길 수 있습니다.",
         pills: [
-          "불편사항",
+          "문의",
+          "사용방법 확인",
+          "주요 기능 설명",
+          "FAQ 확인",
+          "개선 요청",
           "오류 제보",
-          "추가 기능",
-          "사용성 개선",
-          "처리 이력",
           "이미지 첨부"
         ]
       },
       {
-        eyebrow: "18 · Use Case",
+        eyebrow: "19 · Use Case",
         title: "이런 상황에서 특히 유용합니다",
         table: [
           [
@@ -1647,7 +2139,7 @@
         ]
       },
       {
-        eyebrow: "19 · Message",
+        eyebrow: "20 · Message",
         title: "PLAN-A의 목표는 업무를 더 많이 입력하게 만드는 것이 아닙니다",
         compact: true,
         quote: "중요한 것은 업무의 맥락이 사라지지 않게 남기는 것입니다.\n기록이 쌓이면 인수인계가 쉬워지고, AI는 그 기록을 바탕으로 현재 상태와 다음 행동을 요약할 수 있습니다."
@@ -1662,12 +2154,12 @@
     ];
 
     const SHOWCASE_START_INDEX = 4;
-    const SHOWCASE_END_INDEX = 16;
+    const SHOWCASE_END_INDEX = 17;
     const deckSlides = [
       ...slides.slice(0, SHOWCASE_START_INDEX),
       {
         type: "vertical-showcase",
-        eyebrow: "04–16 · Features",
+        eyebrow: "04–17 · Features",
         title: "PLAN-A 주요 기능",
         caption: "스크롤하거나 아래 방향키로 기능을 하나씩 살펴보세요.",
         items: slides.slice(SHOWCASE_START_INDEX, SHOWCASE_END_INDEX + 1)
@@ -1951,12 +2443,19 @@
       `;
     }
 
+    function renderMediaMasks(masks) {
+      return (masks || []).map(function (mask) {
+        return `<span class="media-mask media-mask--${escapeHtml(mask)}" aria-hidden="true"></span>`;
+      }).join("");
+    }
+
     function renderMediaHtml(slideData, isWide) {
       const media = slideData.media || {};
       const fit = media.fit || "contain";
       const position = media.position || "center";
       const aspect = media.aspect || "2 / 1";
       const width = media.width || "min(1080px, 100%)";
+      const masks = media.masks || [];
 
       const mediaStyle = `--media-fit: ${fit}; --media-position: ${position}; --media-aspect: ${aspect}; --media-width: ${width};`;
 
@@ -1966,7 +2465,9 @@
             <img
               src="${escapeHtml(slideData.media.src)}"
               alt="${escapeHtml(slideData.media.alt || "PLAN-A 화면 예시")}"
+              data-media-masks="${escapeHtml(masks.join(" "))}"
             />
+            ${renderMediaMasks(masks)}
           </div>
         `
         : `
@@ -1974,6 +2475,57 @@
             ${escapeHtml(slideData.imageText || "[이미지 삽입]")}
           </div>
         `;
+    }
+
+    function renderShowcaseHighlights(features) {
+      if (!features || !features.length) return "";
+
+      return `
+        <ul class="showcase-highlights">
+          ${features.map(function (feature) {
+            return `<li>${escapeHtml(feature)}</li>`;
+          }).join("")}
+        </ul>
+      `;
+    }
+
+    function renderShowcaseDemoActions(item, itemIndex) {
+      if (!item.demos || !item.demos.length) return "";
+
+      return `
+        <div class="showcase-demo-actions" aria-label="${escapeHtml(item.title)} 상세 보기">
+          ${item.demos.map(function (demo) {
+            return `
+              <button
+                type="button"
+                class="showcase-demo-trigger"
+                data-showcase-item="${itemIndex}"
+                data-demo-id="${escapeHtml(demo.id)}"
+                aria-haspopup="dialog"
+              >${escapeHtml(demo.label)}</button>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderShowcaseGallery(item, itemIndex) {
+      const gallery = item.gallery;
+      const frames = gallery.frames || [];
+      const firstFrame = frames[0];
+      if (!firstFrame) return "";
+      const multipleFrames = frames.length > 1;
+
+      return `
+        <div class="showcase-gallery" data-gallery-item="${itemIndex}" aria-label="${escapeHtml(gallery.label || item.title)}">
+          ${renderMediaHtml({ media: firstFrame }, true)}
+          <div class="showcase-gallery-controls">
+            <button type="button" class="showcase-gallery-button" data-gallery-direction="-1" aria-label="이전 이미지" ${multipleFrames ? "" : "disabled"}>←</button>
+            <span class="showcase-gallery-position" aria-live="polite">1 / ${frames.length}</span>
+            <button type="button" class="showcase-gallery-button" data-gallery-direction="1" aria-label="다음 이미지" ${multipleFrames ? "" : "disabled"}>→</button>
+          </div>
+        </div>
+      `;
     }
 
     function renderImageTextSlide(slideData, index) {
@@ -2012,8 +2564,16 @@
       const bodyHtml = item.body
         ? `<p class="showcase-body">${formatText(item.body)}</p>`
         : "";
-      const visualHtml = item.media
-        ? renderMediaHtml(item, true)
+      const highlightsHtml = renderShowcaseHighlights(item.features);
+      const visualHtml = item.gallery
+        ? renderShowcaseGallery(item, itemIndex)
+        : item.media
+          ? `
+            <div class="showcase-visual">
+              ${renderMediaHtml(item, true)}
+              ${renderShowcaseDemoActions(item, itemIndex)}
+            </div>
+          `
         : `
           <div class="showcase-feature-panel">
             <div class="feature-list">
@@ -2033,6 +2593,7 @@
             <div class="eyebrow">${escapeHtml(item.eyebrow)}</div>
             <h3 id="showcase-item-title-${itemIndex + 1}">${formatText(item.title)}</h3>
             ${bodyHtml}
+            ${highlightsHtml}
           </div>
           ${visualHtml}
         </article>
@@ -2076,6 +2637,30 @@
             <span class="showcase-count" aria-live="polite">1 / ${slideData.items.length}</span>
             <div class="showcase-dots">${dotsHtml}</div>
           </nav>
+
+          <div class="showcase-dialog" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="showcaseDialogTitle" hidden>
+            <div class="showcase-dialog-panel">
+              <button type="button" class="showcase-dialog-close" aria-label="상세 보기 닫기">✕</button>
+              <div class="showcase-dialog-copy">
+                <p class="showcase-dialog-kicker">소개용 상세 보기</p>
+                <h3 class="showcase-dialog-title" id="showcaseDialogTitle"></h3>
+                <p class="showcase-dialog-description"></p>
+                <ul class="showcase-dialog-details"></ul>
+              </div>
+              <div class="showcase-dialog-visual">
+                <div class="showcase-dialog-stage">
+                  <img src="" alt="" />
+                  <div class="showcase-dialog-masks" aria-hidden="true"></div>
+                </div>
+                <p class="showcase-dialog-caption"></p>
+                <div class="showcase-dialog-frame-nav">
+                  <button type="button" data-dialog-direction="-1" aria-label="이전 상세 이미지">← 이전</button>
+                  <span class="showcase-dialog-position" aria-live="polite"></span>
+                  <button type="button" data-dialog-direction="1" aria-label="다음 상세 이미지">다음 →</button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         ${renderFooter(index)}
@@ -2098,6 +2683,10 @@
 
       if (slideData.compact) {
         slide.className += " compact";
+      }
+
+      if (slideData.graph) {
+        slide.className += " concept-slide";
       }
 
       if (slideData.type === "vertical-showcase") {
@@ -2239,12 +2828,108 @@
       return true;
     }
 
-    function initShowcase(slide) {
+    function updateGalleryFrame(galleryState, nextIndex) {
+      const frames = galleryState.gallery.frames || [];
+      if (!frames.length) return;
+
+      galleryState.current = Math.max(0, Math.min(nextIndex, frames.length - 1));
+      const frame = frames[galleryState.current];
+      const image = galleryState.element.querySelector("img");
+      const media = galleryState.element.querySelector(".visual-media");
+
+      image.src = frame.src;
+      image.alt = frame.alt || "PLAN-A Templates 화면";
+      image.dataset.mediaMasks = (frame.masks || []).join(" ");
+      media.querySelectorAll(".media-mask").forEach(function (mask) {
+        mask.remove();
+      });
+      media.insertAdjacentHTML("beforeend", renderMediaMasks(frame.masks));
+
+      galleryState.position.textContent = `${galleryState.current + 1} / ${frames.length}`;
+      galleryState.previous.disabled = galleryState.current === 0;
+      galleryState.next.disabled = galleryState.current === frames.length - 1;
+    }
+
+    function updateShowcaseDialog(slide) {
+      const state = showcaseStates.get(slide);
+      if (!state || !state.dialogDemo) return;
+
+      const demo = state.dialogDemo;
+      const frames = demo.frames || [];
+      const frame = frames[state.dialogFrame];
+      if (!frame) return;
+
+      state.dialogTitle.textContent = demo.title || demo.label;
+      state.dialogDescription.textContent = demo.description || "";
+      state.dialogDetails.innerHTML = (demo.details || []).map(function (detail) {
+        return `<li>${escapeHtml(detail)}</li>`;
+      }).join("");
+      state.dialogDetails.hidden = !demo.details || !demo.details.length;
+      state.dialogImage.src = frame.src;
+      state.dialogImage.alt = frame.alt || demo.title || "PLAN-A 기능 상세 화면";
+      state.dialogCaption.textContent = frame.caption || "";
+      state.dialogMasks.innerHTML = renderMediaMasks(frame.masks);
+      state.dialogPosition.textContent = `${state.dialogFrame + 1} / ${frames.length}`;
+      state.dialogPrevious.disabled = state.dialogFrame === 0;
+      state.dialogNext.disabled = state.dialogFrame === frames.length - 1;
+      state.dialogPrevious.hidden = frames.length < 2;
+      state.dialogNext.hidden = frames.length < 2;
+    }
+
+    function openShowcaseDialog(slide, itemIndex, demoId, trigger) {
+      const state = showcaseStates.get(slide);
+      if (!state) return;
+      const item = state.data.items[itemIndex];
+      if (!item) return;
+      const demo = (item.demos || []).find(function (candidate) {
+        return candidate.id === demoId;
+      });
+      if (!demo || !demo.frames || !demo.frames.length) return;
+
+      state.dialogDemo = demo;
+      state.dialogFrame = 0;
+      state.dialogLastFocus = trigger;
+      updateShowcaseDialog(slide);
+      state.dialog.hidden = false;
+      state.dialog.classList.add("open");
+      state.dialog.setAttribute("aria-hidden", "false");
+      document.body.classList.add("showcase-dialog-open");
+      state.dialogClose.focus();
+    }
+
+    function closeShowcaseDialog(slide, restoreFocus) {
+      const state = showcaseStates.get(slide);
+      if (!state || !state.dialog || state.dialog.hidden) return false;
+
+      state.dialog.classList.remove("open");
+      state.dialog.hidden = true;
+      state.dialog.setAttribute("aria-hidden", "true");
+      state.dialogImage.src = "";
+      state.dialogMasks.innerHTML = "";
+      state.dialogDemo = null;
+      document.body.classList.remove("showcase-dialog-open");
+
+      if (restoreFocus !== false && state.dialogLastFocus) {
+        state.dialogLastFocus.focus();
+      }
+      state.dialogLastFocus = null;
+      return true;
+    }
+
+    function isShowcaseDialogOpen() {
+      const slide = sections[current];
+      const state = showcaseStates.get(slide);
+      return Boolean(state && state.dialog && !state.dialog.hidden);
+    }
+
+    function initShowcase(slide, slideData) {
       const viewport = slide.querySelector(".showcase-viewport");
       const items = Array.from(slide.querySelectorAll(".showcase-item"));
       const dots = Array.from(slide.querySelectorAll(".showcase-nav-dot"));
       const count = slide.querySelector(".showcase-count");
+      const dialog = slide.querySelector(".showcase-dialog");
       const state = {
+        data: slideData,
         viewport: viewport,
         items: items,
         dots: dots,
@@ -2253,7 +2938,22 @@
         updateFrame: 0,
         pendingIndex: null,
         pendingTimer: 0,
-        observer: null
+        observer: null,
+        galleries: [],
+        dialog: dialog,
+        dialogClose: dialog.querySelector(".showcase-dialog-close"),
+        dialogTitle: dialog.querySelector(".showcase-dialog-title"),
+        dialogDescription: dialog.querySelector(".showcase-dialog-description"),
+        dialogDetails: dialog.querySelector(".showcase-dialog-details"),
+        dialogImage: dialog.querySelector(".showcase-dialog-stage img"),
+        dialogMasks: dialog.querySelector(".showcase-dialog-masks"),
+        dialogCaption: dialog.querySelector(".showcase-dialog-caption"),
+        dialogPosition: dialog.querySelector(".showcase-dialog-position"),
+        dialogPrevious: dialog.querySelector('[data-dialog-direction="-1"]'),
+        dialogNext: dialog.querySelector('[data-dialog-direction="1"]'),
+        dialogDemo: null,
+        dialogFrame: 0,
+        dialogLastFocus: null
       };
 
       showcaseStates.set(slide, state);
@@ -2292,6 +2992,63 @@
           scrollShowcaseTo(slide, Number(dot.dataset.showcaseTarget), "smooth");
         });
       });
+
+      slide.querySelectorAll(".showcase-demo-trigger").forEach(function (trigger) {
+        trigger.addEventListener("click", function (event) {
+          event.stopPropagation();
+          openShowcaseDialog(
+            slide,
+            Number(trigger.dataset.showcaseItem),
+            trigger.dataset.demoId,
+            trigger
+          );
+        });
+      });
+
+      slide.querySelectorAll(".showcase-gallery").forEach(function (galleryElement) {
+        const itemIndex = Number(galleryElement.dataset.galleryItem);
+        const item = slideData.items[itemIndex];
+        if (!item || !item.gallery) return;
+        const galleryState = {
+          element: galleryElement,
+          gallery: item.gallery,
+          current: 0,
+          position: galleryElement.querySelector(".showcase-gallery-position"),
+          previous: galleryElement.querySelector('[data-gallery-direction="-1"]'),
+          next: galleryElement.querySelector('[data-gallery-direction="1"]')
+        };
+        state.galleries.push(galleryState);
+        galleryElement.querySelectorAll(".showcase-gallery-button").forEach(function (button) {
+          button.addEventListener("click", function (event) {
+            event.stopPropagation();
+            updateGalleryFrame(
+              galleryState,
+              galleryState.current + Number(button.dataset.galleryDirection)
+            );
+          });
+        });
+        updateGalleryFrame(galleryState, 0);
+      });
+
+      state.dialogClose.addEventListener("click", function (event) {
+        event.stopPropagation();
+        closeShowcaseDialog(slide);
+      });
+      dialog.addEventListener("click", function (event) {
+        if (event.target === dialog) closeShowcaseDialog(slide);
+      });
+      [state.dialogPrevious, state.dialogNext].forEach(function (button) {
+        button.addEventListener("click", function (event) {
+          event.stopPropagation();
+          if (!state.dialogDemo) return;
+          const frames = state.dialogDemo.frames || [];
+          state.dialogFrame = Math.max(
+            0,
+            Math.min(state.dialogFrame + Number(button.dataset.dialogDirection), frames.length - 1)
+          );
+          updateShowcaseDialog(slide);
+        });
+      });
     }
 
     function prepareShowcaseEntry(slide, direction) {
@@ -2312,6 +3069,7 @@
       current = targetIndex;
       sections.forEach(function (slide, slideIndex) {
         const isActive = slideIndex === current;
+        if (!isActive) closeShowcaseDialog(slide, false);
         slide.classList.toggle("active", isActive);
         slide.setAttribute("aria-hidden", isActive ? "false" : "true");
       });
@@ -2362,7 +3120,9 @@
       sections = Array.from(deck.querySelectorAll(".slide"));
       sections.filter(function (slide) {
         return slide.classList.contains("showcase-slide");
-      }).forEach(initShowcase);
+      }).forEach(function (slide) {
+        initShowcase(slide, deckSlides[Number(slide.dataset.index)]);
+      });
 
       show(0);
     }
@@ -2372,11 +3132,13 @@
 
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxMasks = document.getElementById("lightboxMasks");
     const lightboxClose = document.getElementById("lightboxClose");
 
-    function openLightbox(src, alt) {
+    function openLightbox(src, alt, masks) {
       lightboxImg.src = src;
       lightboxImg.alt = alt || "";
+      lightboxMasks.innerHTML = renderMediaMasks(masks);
       lightbox.classList.add("open");
       lightbox.setAttribute("aria-hidden", "false");
       document.body.classList.add("lightbox-open");
@@ -2387,6 +3149,7 @@
       lightbox.setAttribute("aria-hidden", "true");
       document.body.classList.remove("lightbox-open");
       lightboxImg.src = "";
+      lightboxMasks.innerHTML = "";
     }
 
     function isLightboxOpen() {
@@ -2396,7 +3159,8 @@
     deck.addEventListener("click", function (event) {
       const img = event.target.closest(".visual-media img, .hero-shot img");
       if (!img) return;
-      openLightbox(img.src, img.alt);
+      const masks = (img.dataset.mediaMasks || "").split(/\s+/).filter(Boolean);
+      openLightbox(img.src, img.alt, masks);
     });
 
     lightbox.addEventListener("click", function (event) {
@@ -2420,6 +3184,14 @@
         if (event.key === "Escape") {
           event.preventDefault();
           closeLightbox();
+        }
+        return;
+      }
+
+      if (isShowcaseDialogOpen()) {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          closeShowcaseDialog(sections[current]);
         }
         return;
       }
